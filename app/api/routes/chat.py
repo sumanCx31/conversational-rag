@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Request
 from pydantic import BaseModel
-
 from app.db.mongodb import get_database
 from app.repositories.booking_repository import BookingRepository
 from app.services.rag_service import run_chat
@@ -14,7 +13,7 @@ class ChatRequest(BaseModel):
 
 
 @router.post("/chat")
-def chat_endpoint(payload: ChatRequest, request: Request) -> dict:
+def chat_endpoint(payload: ChatRequest, request: Request):
     db = get_database()
     booking_repo = BookingRepository(db)
 
