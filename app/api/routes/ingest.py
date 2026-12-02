@@ -32,7 +32,6 @@ async def ingest_document(
     db = get_database()
 
     document_repo = DocumentRepository(db)
-
     ingestion_service = IngestionService(
         vector_store=request.app.state.vector_store,
         document_repo=document_repo
